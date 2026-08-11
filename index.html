@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Flights and Tours - Tatilci</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid px-5">
+      <a class="navbar-brand" href="#"><img src="./images/logo.png" alt="logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Our Services</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Tour Packages
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Last-Minute Deals</a></li>
+              <li><a class="dropdown-item" href="#">Excursions</a></li>
+              <li><a class="dropdown-item" href="#">Beach Holidays</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Special Offers
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Early Bird Booking</a></li>
+              <li><a class="dropdown-item" href="#">Promo Codes</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Contacts</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav sign-log">
+          <li class="nav-item"><a class="nav-link login" href="#">Sign In</a></li>
+          <li class="nav-item"><a class="nav-link sign-up" href="#">Sign Up</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-section">
+    <div class="container">
+      <div class="form-bg">
+        <h2 class="form-title">We are here for your comfortable and serene vacation</h2>
+        <p class="form-description">Book now and get a 15% discount</p>
+
+        <ul class="nav form-tab nav-pills mb-3" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active form-slect" id="pills-flights-tab" data-bs-toggle="pill" data-bs-target="#pills-flights" type="button" role="tab" aria-controls="pills-flights" aria-selected="true"><i class="fa-solid fa-plane-departure"></i> Flights</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link form-slect" id="pills-tours-tab" data-bs-toggle="pill" data-bs-target="#pills-tours" type="button" role="tab" aria-controls="pills-tours" aria-selected="false"><i class="fa-solid fa-route"></i> Search Tours</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link form-slect" id="pills-transfers-tab" data-bs-toggle="pill" data-bs-target="#pills-transfers" type="button" role="tab" aria-controls="pills-transfers" aria-selected="false"><i class="fa-solid fa-car"></i> Transfers</button>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="pills-tabContent">
+
+          <!-- TAB: Flights -->
+          <div class="tab-pane fade show active" id="pills-flights" role="tabpanel" aria-labelledby="pills-flights-tab" tabindex="0">
+            <div class="trip-form">
+
+              <div class="trip-item">
+                <p>From</p>
+                <div class="dropdown">
+                  <button class="dropdown-toggle-custom" type="button" id="origin-btn" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span>Select city</span>
+                  </button>
+                  <ul class="dropdown-menu" id="origin-list">
+                    <li><button class="dropdown-item" type="button">Kyiv</button></li>
+                    <li><button class="dropdown-item" type="button">London</button></li>
+                    <li><button class="dropdown-item" type="button">Paris</button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="trip-exchange" id="exchange-trigger" title="Swap locations">
+                <i class="fas fa-exchange-alt"></i>
+              </div>
+
+              <div class="trip-item">
+                <p>To</p>
+                <div class="dropdown">
+                  <button class="dropdown-toggle-custom" type="button" id="destination-btn" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span>Select destination</span>
+                  </button>
+                  <ul class="dropdown-menu" id="destination-list">
+                    <li><button class="dropdown-item" type="button">Kyiv</button></li>
+                    <li><button class="dropdown-item" type="button">London</button></li>
+                    <li><button class="dropdown-item" type="button">Paris</button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="trip-item">
+                <p>Departure date</p>
+                <input type="date" value="2026-06-01" class="input-date-custom">
+              </div>
+
+              <div class="trip-item">
+                <p>Return date</p>
+                <input type="date" value="2026-06-15" class="input-date-custom">
+              </div>
+
+              <div class="trip-item">
+                <p>Passengers</p>
+                <div class="passenger-input">
+                  <button class="decrement" type="button">−</button>
+                  <input type="number" class="counter-value" value="3" min="1" max="10" readonly>
+                  <button class="increment" type="button">+</button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="search-btn-wrapper">
+              <button class="main-search-btn" type="button">Find Tickets</button>
+            </div>
+          </div>
+
+          <!-- TAB: Search Tours -->
+          <div class="tab-pane fade" id="pills-tours" role="tabpanel" aria-labelledby="pills-tours-tab" tabindex="0">
+            <div class="p-4 bg-light text-dark rounded-3 text-center">The tour selection form is currently under development.</div>
+          </div>
+
+          <!-- TAB: Transfers -->
+          <div class="tab-pane fade" id="pills-transfers" role="tabpanel" aria-labelledby="pills-transfers-tab" tabindex="0">
+            <div class="p-4 bg-light text-dark rounded-3 text-center">Airport-to-hotel car booking service.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Why Choose Us -->
+  <section class="features-section py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="features-main-title">Why Travel With Tatilci?</h2>
+        <p class="features-subtitle-top">We take care of every detail so you can focus on creating memories.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <h4>1000+ Global Routes</h4>
+            <p>Access to a vast network of airlines and exclusive tour destinations worldwide, customized just for you.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h4>Secure Booking</h4>
+            <p>Your personal data and payments are 100% protected with top-tier encryption protocols and reliable gateways.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h4>24/7 Premium Support</h4>
+            <p>Our dedicated travel experts are always available to assist you at any stage of your journey, anywhere in the world.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Contacts and Map -->
+  <section class="contacts-section py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+          <div class="contacts-info">
+            <h3 class="contacts-title">How to Find Us</h3>
+            <p class="contacts-subtitle">Get in touch with us using any convenient method or visit us at our cozy office.</p>
+
+            <ul class="contacts-list">
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <strong>Our Address:</strong>
+                  <p>15 Yevropeiska St, Dnipro, Ukraine</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <strong>Phone Numbers:</strong>
+                  <p><a href="tel:+380971234567">+38 (097) 123-45-67</a></p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <strong>Email Address:</strong>
+                  <p><a href="mailto:info@tatilci.com">info@tatilci.com</a></p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                  <strong>Working Hours:</strong>
+                  <p>Mon-Fri: 09:00 AM - 07:00 PM | Sat: 10:00 AM - 04:00 PM</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="map-container">
+            <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2645.72750860544!2d35.04874317690464!3d48.46175115260175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d938367568582d%3A0x679051fb27883394!2z0YPQuy4g0JXQstGA0L7Qv9C10LnRgdC60DRRjSwgMTUsINCU0L3QtdC_0YAsINCU0L3QtdC_0YDQvtC_0LXRgtGA0L7QstGB0LrQsNGPINGCross0LDRgdGC0YwsIDQ5MDAw!5e0!3m2!1sen!2sua!4v1710000000000!5m2!1sen!2sua"
+                    width="100%"
+                    height="400"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossorigin="anonymous"></script>
+<script src="./script/script.js"></script>
+</body>
+</html>
